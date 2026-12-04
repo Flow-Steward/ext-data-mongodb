@@ -1,6 +1,6 @@
 diff --git a/internal/sources/mongodb/flowsteward_collections.go b/internal/sources/mongodb/flowsteward_collections.go
 new file mode 100644
-index 0000000000..b84e2de8e6
+index 0000000000000000000000000000000000000000..b84e2de8e615a6725784478962eeef59a7df86b1
 --- /dev/null
 +++ b/internal/sources/mongodb/flowsteward_collections.go
 @@ -0,0 +1,40 @@
@@ -46,7 +46,7 @@ index 0000000000..b84e2de8e6
 +}
 diff --git a/internal/sources/mongodb/flowsteward_collections_test.go b/internal/sources/mongodb/flowsteward_collections_test.go
 new file mode 100644
-index 0000000000..e990e85453
+index 0000000000000000000000000000000000000000..e990e854533658d8d0921d1c4e4b3ea156df8b08
 --- /dev/null
 +++ b/internal/sources/mongodb/flowsteward_collections_test.go
 @@ -0,0 +1,51 @@
@@ -103,7 +103,7 @@ index 0000000000..e990e85453
 +}
 diff --git a/internal/sources/mongodb/flowsteward_policy.go b/internal/sources/mongodb/flowsteward_policy.go
 new file mode 100644
-index 0000000000..e07d1e981a
+index 0000000000000000000000000000000000000000..e07d1e981a2f3a2b48ed20360c413ca08898b2ff
 --- /dev/null
 +++ b/internal/sources/mongodb/flowsteward_policy.go
 @@ -0,0 +1,93 @@
@@ -202,7 +202,7 @@ index 0000000000..e07d1e981a
 +}
 diff --git a/internal/sources/mongodb/flowsteward_policy_test.go b/internal/sources/mongodb/flowsteward_policy_test.go
 new file mode 100644
-index 0000000000..7df76e6802
+index 0000000000000000000000000000000000000000..7df76e6802c40bf63f64c2f05b20c5f1c6d65262
 --- /dev/null
 +++ b/internal/sources/mongodb/flowsteward_policy_test.go
 @@ -0,0 +1,49 @@
@@ -256,7 +256,7 @@ index 0000000000..7df76e6802
 +	}
 +}
 diff --git a/internal/sources/mongodb/mongodb.go b/internal/sources/mongodb/mongodb.go
-index b94c22f945..8734634dfa 100644
+index b94c22f945ecb52df5d1028c5971873547f78964..8734634dfab57ccc54a818935f09f0a44be8a44c 100644
 --- a/internal/sources/mongodb/mongodb.go
 +++ b/internal/sources/mongodb/mongodb.go
 @@ -16,8 +16,8 @@ package mongodb
@@ -490,7 +490,7 @@ index b94c22f945..8734634dfa 100644
  		return nil, fmt.Errorf("unable to create MongoDB client: %w", err)
 diff --git a/internal/tools/mongodb/mongodbaggregate/flowsteward_source_test.go b/internal/tools/mongodb/mongodbaggregate/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..368674aa51
+index 0000000000000000000000000000000000000000..368674aa51dd57565f744a16d25d2796a805d862
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbaggregate/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -515,7 +515,7 @@ index 0000000000..368674aa51
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbaggregate/mongodbaggregate.go b/internal/tools/mongodb/mongodbaggregate/mongodbaggregate.go
-index fd3c731a16..4f3e79a36c 100644
+index ab745f3d686b0536888bdab2358e66fa18b6f473..5b20363189c34e05529314cb5cb5bd040d278574 100644
 --- a/internal/tools/mongodb/mongodbaggregate/mongodbaggregate.go
 +++ b/internal/tools/mongodb/mongodbaggregate/mongodbaggregate.go
 @@ -51,6 +51,7 @@ type compatibleSource interface {
@@ -526,7 +526,7 @@ index fd3c731a16..4f3e79a36c 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -71,6 +72,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -75,6 +76,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -536,7 +536,7 @@ index fd3c731a16..4f3e79a36c 100644
  	if cfg.Description == "" {
  		return nil, fmt.Errorf("description is required for tool %q", cfg.Name)
  	}
-@@ -136,7 +140,7 @@ func (t Tool) Invoke(ctx context.Context, s sources.Source, params parameters.Pa
+@@ -141,7 +145,7 @@ func (t Tool) Invoke(ctx context.Context, s sources.Source, params parameters.Pa
  		return nil, tbErr
  	}
  
@@ -545,7 +545,7 @@ index fd3c731a16..4f3e79a36c 100644
  	if err != nil {
  		return nil, util.NewAgentError("error populating pipeline", err)
  	}
-@@ -146,3 +150,10 @@ func (t Tool) Invoke(ctx context.Context, s sources.Source, params parameters.Pa
+@@ -151,3 +155,10 @@ func (t Tool) Invoke(ctx context.Context, s sources.Source, params parameters.Pa
  	}
  	return resp, nil
  }
@@ -557,10 +557,10 @@ index fd3c731a16..4f3e79a36c 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbaggregate/mongodbaggregate_test.go b/internal/tools/mongodb/mongodbaggregate/mongodbaggregate_test.go
-index 216b04eba0..112518a89b 100644
+index c3e962d6c5d2e4563f7a550141e240c0cabf61a0..7050efed16ad775c80eb5bcfe28452a2552f2f67 100644
 --- a/internal/tools/mongodb/mongodbaggregate/mongodbaggregate_test.go
 +++ b/internal/tools/mongodb/mongodbaggregate/mongodbaggregate_test.go
-@@ -202,8 +202,8 @@ func TestRuntimeCollection(t *testing.T) {
+@@ -236,8 +236,8 @@ func TestRuntimeCollection(t *testing.T) {
  		wantAllowed   int
  		wantErr       bool
  	}{
@@ -573,7 +573,7 @@ index 216b04eba0..112518a89b 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbdeletemany/flowsteward_source_test.go b/internal/tools/mongodb/mongodbdeletemany/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..12ac347a60
+index 0000000000000000000000000000000000000000..12ac347a6068eaee11d3263c5d76ed5ba5c26be5
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbdeletemany/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -598,7 +598,7 @@ index 0000000000..12ac347a60
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany.go b/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany.go
-index 684eb3d279..75d3727cd8 100644
+index b010ad502e562cb861d0d63e52501c25dbce1e96..0e59ef6a962c5e709ed0301696212c950407f9b2 100644
 --- a/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany.go
 +++ b/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany.go
 @@ -51,6 +51,7 @@ type compatibleSource interface {
@@ -609,7 +609,7 @@ index 684eb3d279..75d3727cd8 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -69,6 +70,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -73,6 +74,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -640,7 +640,7 @@ index 684eb3d279..75d3727cd8 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany_test.go b/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany_test.go
-index 67307a9b83..1568af4520 100644
+index 67307a9b83107ea481e12f0156ca25030217036e..1568af4520ed8fa6ba6cad178a5af00d4570572b 100644
 --- a/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany_test.go
 +++ b/internal/tools/mongodb/mongodbdeletemany/mongodbdeletemany_test.go
 @@ -198,8 +198,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -656,7 +656,7 @@ index 67307a9b83..1568af4520 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbdeleteone/flowsteward_source_test.go b/internal/tools/mongodb/mongodbdeleteone/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..3f89ddd475
+index 0000000000000000000000000000000000000000..3f89ddd47525d7347e3bb7c115c0b8e7a5db2946
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbdeleteone/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -681,7 +681,7 @@ index 0000000000..3f89ddd475
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone.go b/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone.go
-index 6b077dadee..6e14ccc259 100644
+index 1db520030d12711ab1677ef1bdc9ba214727ff75..bd8c9a91d31a8ad0e743243406e24752a6cc5da2 100644
 --- a/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone.go
 +++ b/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone.go
 @@ -51,6 +51,7 @@ type compatibleSource interface {
@@ -692,7 +692,7 @@ index 6b077dadee..6e14ccc259 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -69,6 +70,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -73,6 +74,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -723,7 +723,7 @@ index 6b077dadee..6e14ccc259 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone_test.go b/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone_test.go
-index 5950cfda6b..52d87399f8 100644
+index 5950cfda6b3fdfcb2c4213a977e1f14b0da56818..52d87399f8e13feebc73f04f9f3c6ea532d7bd6a 100644
 --- a/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone_test.go
 +++ b/internal/tools/mongodb/mongodbdeleteone/mongodbdeleteone_test.go
 @@ -198,8 +198,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -739,7 +739,7 @@ index 5950cfda6b..52d87399f8 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbfind/flowsteward_callpath_test.go b/internal/tools/mongodb/mongodbfind/flowsteward_callpath_test.go
 new file mode 100644
-index 0000000000..6a656e1b5f
+index 0000000000000000000000000000000000000000..6a656e1b5f93d2161080fe8f9e5ced30c5f02b23
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbfind/flowsteward_callpath_test.go
 @@ -0,0 +1,57 @@
@@ -802,7 +802,7 @@ index 0000000000..6a656e1b5f
 +}
 diff --git a/internal/tools/mongodb/mongodbfind/flowsteward_literal_test.go b/internal/tools/mongodb/mongodbfind/flowsteward_literal_test.go
 new file mode 100644
-index 0000000000..193d9b2f30
+index 0000000000000000000000000000000000000000..193d9b2f303f8f9152e132c42e91d501353cfcfd
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbfind/flowsteward_literal_test.go
 @@ -0,0 +1,11 @@
@@ -819,7 +819,7 @@ index 0000000000..193d9b2f30
 +}
 diff --git a/internal/tools/mongodb/mongodbfind/flowsteward_source_test.go b/internal/tools/mongodb/mongodbfind/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..42ac79e810
+index 0000000000000000000000000000000000000000..42ac79e8100a67748d961db899053cf0455312c4
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbfind/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -844,7 +844,7 @@ index 0000000000..42ac79e810
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbfind/mongodbfind.go b/internal/tools/mongodb/mongodbfind/mongodbfind.go
-index 12f1e5125a..45ffc3c56a 100644
+index efcd4b0eaad860543175a3eaede2a2e1a27cd854..d20266426b9ff3b9e065fbfda3e069a6b23fe348 100644
 --- a/internal/tools/mongodb/mongodbfind/mongodbfind.go
 +++ b/internal/tools/mongodb/mongodbfind/mongodbfind.go
 @@ -53,6 +53,8 @@ type compatibleSource interface {
@@ -856,7 +856,7 @@ index 12f1e5125a..45ffc3c56a 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -76,6 +78,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -80,6 +82,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -952,7 +952,7 @@ index 12f1e5125a..45ffc3c56a 100644
 +	return getOptionsWithLiteral(ctx, sortParameters, projectPayload, limit, paramsMap, false, "")
 +}
 diff --git a/internal/tools/mongodb/mongodbfind/mongodbfind_test.go b/internal/tools/mongodb/mongodbfind/mongodbfind_test.go
-index fd055c1293..2c3fb35f6d 100644
+index fd055c129395e350d119b05ddf226b6321320c38..2c3fb35f6d629a43703db7902f28d666be923412 100644
 --- a/internal/tools/mongodb/mongodbfind/mongodbfind_test.go
 +++ b/internal/tools/mongodb/mongodbfind/mongodbfind_test.go
 @@ -205,8 +205,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -968,7 +968,7 @@ index fd055c1293..2c3fb35f6d 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbfindone/flowsteward_source_test.go b/internal/tools/mongodb/mongodbfindone/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..ff96624b73
+index 0000000000000000000000000000000000000000..ff96624b73baa96357d177ec06a9bcdc94398ebd
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbfindone/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -993,7 +993,7 @@ index 0000000000..ff96624b73
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbfindone/mongodbfindone.go b/internal/tools/mongodb/mongodbfindone/mongodbfindone.go
-index e15698a8a5..1bfeda72ae 100644
+index fc2a383790778dd0603cb5b4f41aebf8a391fcce..5a73d38e67752f760643855b65493160176f90e1 100644
 --- a/internal/tools/mongodb/mongodbfindone/mongodbfindone.go
 +++ b/internal/tools/mongodb/mongodbfindone/mongodbfindone.go
 @@ -53,6 +53,7 @@ type compatibleSource interface {
@@ -1004,7 +1004,7 @@ index e15698a8a5..1bfeda72ae 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -73,6 +74,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -77,6 +78,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -1043,7 +1043,7 @@ index e15698a8a5..1bfeda72ae 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbfindone/mongodbfindone_test.go b/internal/tools/mongodb/mongodbfindone/mongodbfindone_test.go
-index d510dc4556..98451ba511 100644
+index d510dc4556852303c11d8749cc7c0f9988dd9ba4..98451ba511bf8cccf6205c1e841c894ec1cc3ce8 100644
 --- a/internal/tools/mongodb/mongodbfindone/mongodbfindone_test.go
 +++ b/internal/tools/mongodb/mongodbfindone/mongodbfindone_test.go
 @@ -200,8 +200,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -1059,7 +1059,7 @@ index d510dc4556..98451ba511 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbinsertmany/flowsteward_source_test.go b/internal/tools/mongodb/mongodbinsertmany/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..6c325a32af
+index 0000000000000000000000000000000000000000..6c325a32af876df162c14bde7a427fbc323de8c3
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbinsertmany/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -1084,7 +1084,7 @@ index 0000000000..6c325a32af
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany.go b/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany.go
-index 16a4f2c588..ebf670c751 100644
+index 3a47dc94691683ec00d15755076d929ab2ad9698..9b1506355a896d69aeefbcb99c718e461bb203a1 100644
 --- a/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany.go
 +++ b/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany.go
 @@ -47,10 +47,11 @@ func newConfig(ctx context.Context, name string, decoder *yaml.Decoder) (tools.T
@@ -1100,7 +1100,7 @@ index 16a4f2c588..ebf670c751 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string   `yaml:"type" validate:"required"`
  	Source                  string   `yaml:"source" validate:"required"`
-@@ -68,6 +69,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -72,6 +73,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -1111,7 +1111,7 @@ index 16a4f2c588..ebf670c751 100644
  		return nil, fmt.Errorf("description is required for tool %q", cfg.Name)
  	}
 diff --git a/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany_test.go b/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany_test.go
-index 502eef6f0f..28d7e02337 100644
+index 502eef6f0fae9679d8b14608af4aafde1fb75653..28d7e02337beb2ab70578cbc1f3f440c862b6ff4 100644
 --- a/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany_test.go
 +++ b/internal/tools/mongodb/mongodbinsertmany/mongodbinsertmany_test.go
 @@ -233,8 +233,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -1127,7 +1127,7 @@ index 502eef6f0f..28d7e02337 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbinsertone/flowsteward_source_test.go b/internal/tools/mongodb/mongodbinsertone/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..c84440daba
+index 0000000000000000000000000000000000000000..c84440daba65cae616fdfa4ae6a81c52e7febcbe
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbinsertone/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -1152,7 +1152,7 @@ index 0000000000..c84440daba
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbinsertone/mongodbinsertone.go b/internal/tools/mongodb/mongodbinsertone/mongodbinsertone.go
-index a24e00482b..5ea921b2cd 100644
+index 16b20eb46cc3c7a607be441d3ff1da68582304cd..475d399c06854ad43f5f396fed2d95db700dfbb1 100644
 --- a/internal/tools/mongodb/mongodbinsertone/mongodbinsertone.go
 +++ b/internal/tools/mongodb/mongodbinsertone/mongodbinsertone.go
 @@ -51,6 +51,7 @@ type compatibleSource interface {
@@ -1163,7 +1163,7 @@ index a24e00482b..5ea921b2cd 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string   `yaml:"type" validate:"required"`
  	Source                  string   `yaml:"source" validate:"required"`
-@@ -68,6 +69,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -72,6 +73,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -1174,7 +1174,7 @@ index a24e00482b..5ea921b2cd 100644
  		return nil, fmt.Errorf("description is required for tool %q", cfg.Name)
  	}
 diff --git a/internal/tools/mongodb/mongodbinsertone/mongodbinsertone_test.go b/internal/tools/mongodb/mongodbinsertone/mongodbinsertone_test.go
-index 62f201ebd7..4efe788036 100644
+index 62f201ebd7878b8bbf2799651e00e0d2ba230584..4efe788036d8a8f3c03628786793282780642f63 100644
 --- a/internal/tools/mongodb/mongodbinsertone/mongodbinsertone_test.go
 +++ b/internal/tools/mongodb/mongodbinsertone/mongodbinsertone_test.go
 @@ -234,8 +234,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -1190,7 +1190,7 @@ index 62f201ebd7..4efe788036 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbupdatemany/flowsteward_source_test.go b/internal/tools/mongodb/mongodbupdatemany/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..fc10fe7842
+index 0000000000000000000000000000000000000000..fc10fe78420d7351e6370f7df85f8329dc6d92d7
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbupdatemany/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -1215,7 +1215,7 @@ index 0000000000..fc10fe7842
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany.go b/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany.go
-index 2e5b91ee27..b5306cac96 100644
+index 58c11cba1261c17e14c26d710c72f82a6bae7796..d02b9c9e34bdc89f50a42c59a7f84ec076fc9e60 100644
 --- a/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany.go
 +++ b/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany.go
 @@ -46,10 +46,11 @@ func newConfig(ctx context.Context, name string, decoder *yaml.Decoder) (tools.T
@@ -1231,7 +1231,7 @@ index 2e5b91ee27..b5306cac96 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -72,6 +73,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -76,6 +77,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -1267,7 +1267,7 @@ index 2e5b91ee27..b5306cac96 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany_test.go b/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany_test.go
-index 8ac6484057..0e5a374b22 100644
+index 8ac64840577967732b7e1a8f97f73cc282365f9d..0e5a374b22ec2c0ad7452406bea75c0903dbad5d 100644
 --- a/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany_test.go
 +++ b/internal/tools/mongodb/mongodbupdatemany/mongodbupdatemany_test.go
 @@ -350,8 +350,8 @@ func TestRuntimeCollection(t *testing.T) {
@@ -1283,7 +1283,7 @@ index 8ac6484057..0e5a374b22 100644
  	}
 diff --git a/internal/tools/mongodb/mongodbupdateone/flowsteward_source_test.go b/internal/tools/mongodb/mongodbupdateone/flowsteward_source_test.go
 new file mode 100644
-index 0000000000..c8f0e4c666
+index 0000000000000000000000000000000000000000..c8f0e4c6664b187b433f7a763d3362616cab1aa4
 --- /dev/null
 +++ b/internal/tools/mongodb/mongodbupdateone/flowsteward_source_test.go
 @@ -0,0 +1,20 @@
@@ -1308,7 +1308,7 @@ index 0000000000..c8f0e4c666
 +	}
 +}
 diff --git a/internal/tools/mongodb/mongodbupdateone/mongodbupdateone.go b/internal/tools/mongodb/mongodbupdateone/mongodbupdateone.go
-index 180404da42..a3969c98b3 100644
+index b10ee783e823fa8985930121d028c67e488dd35b..b5bc9ca24da86a24f7d4d4ee67089f3e1a4342e6 100644
 --- a/internal/tools/mongodb/mongodbupdateone/mongodbupdateone.go
 +++ b/internal/tools/mongodb/mongodbupdateone/mongodbupdateone.go
 @@ -50,6 +50,7 @@ type compatibleSource interface {
@@ -1319,7 +1319,7 @@ index 180404da42..a3969c98b3 100644
  	tools.ConfigBase        `yaml:",inline"`
  	Type                    string                `yaml:"type" validate:"required"`
  	Source                  string                `yaml:"source" validate:"required"`
-@@ -73,6 +74,9 @@ func (cfg Config) ToolConfigType() string {
+@@ -77,6 +78,9 @@ func (cfg Config) GetSourceName() string {
  }
  
  func (cfg Config) Initialize(context.Context) (tools.Tool, error) {
@@ -1355,7 +1355,7 @@ index 180404da42..a3969c98b3 100644
 +	return parameters.PopulateTemplateWithJSON(name, payload, params)
 +}
 diff --git a/internal/tools/mongodb/mongodbupdateone/mongodbupdateone_test.go b/internal/tools/mongodb/mongodbupdateone/mongodbupdateone_test.go
-index 1909a242bc..bf564e269c 100644
+index 1909a242bc78049da9543f4a4a11c936e2a0810b..bf564e269c1023125f04e798ba484cd4f76d353d 100644
 --- a/internal/tools/mongodb/mongodbupdateone/mongodbupdateone_test.go
 +++ b/internal/tools/mongodb/mongodbupdateone/mongodbupdateone_test.go
 @@ -344,8 +344,8 @@ func TestRuntimeCollection(t *testing.T) {
