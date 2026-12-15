@@ -52,19 +52,19 @@ def test_shipped_binary_dependency_security_floor(target):
 @pytest.mark.parametrize("target", ["linux-amd64", "linux-arm64"])
 def test_shipped_binary_go_security_floor(target):
     version, _, _ = NATIVE.build_info(ROOT / "bin" / target / "toolbox")
-    assert version == "go1.27.4", version
+    assert version == "go1.27.5", version
 
 
 def test_native_dependency_baseline_digest():
     baseline = ROOT / "scripts/patches/0000-security-baseline.patch"
     assert hashlib.sha256(baseline.read_bytes()).hexdigest() == (
-        "d86d44fa2476a26c902439021c1a40b9c6e3f4069b3bddc1acd962fdd80bf35c"
+        "179021edf65dc47577f3bffd1b42a5ac163b38f175912211114c2feaa50cc2fa"
     )
     info = json.loads((ROOT / "toolbox-provenance.json").read_text())
     assert info["security_baseline"]["sha256"] == hashlib.sha256(baseline.read_bytes()).hexdigest()
 
 
-@pytest.mark.parametrize("version", ["go1.26.2", "go1.27.0", "go1.27.1", "go1.27.3"])
+@pytest.mark.parametrize("version", ["go1.26.2", "go1.27.0", "go1.27.1", "go1.27.3", "go1.27.4"])
 def test_security_floor_rejects_unreviewed_compiler(version):
     with pytest.raises(ValueError, match="compiler"):
         NATIVE.check_security_floor(version, {"golang.org/x/net": "v0.62.0"}, "")
